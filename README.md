@@ -100,3 +100,15 @@ Checks cover analytic depth recovery and rendering, source selection, output mas
 ---
 
 <sub>Selected rendered examples accompany the release. Source videos, supplied reference outputs, papers, personal recordings and historical report files are excluded.</sub>
+
+## Finding a cut
+
+A panorama assumes the camera is still looking at the same scene. In a separate exercise I had to find the cut in a clip containing two shots. I equalized each frame’s grayscale histogram and took the largest mean absolute change between neighboring frames. A shift in exposure can preserve pixel ranks, whereas a cut usually changes the spatial pattern.
+
+```sh
+python -m video_mosaicing.cut scan.mp4 --csv changes.csv
+```
+
+[Source](src/video_mosaicing/cut.py) · [Tests](tests/test_cut.py)
+
+The indices are zero-based. This ranks transitions under a single-cut assumption. A fast pan can win, and even an uncut clip returns a pair. The public version streams frames through OpenCV and rejects clips shorter than two frames. It runs separately from the panorama pipeline.
